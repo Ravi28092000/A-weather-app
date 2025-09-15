@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Poppins', sans-serif;
+  transition: background 1.5s ease;
+}
+
+.weather-card {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.sunny {
+  background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+}
+
+.cloudy {
+  background: linear-gradient(120deg, #89f7fe 0%, #66a6ff 100%);
+}
+
+.rainy {
+  background: linear-gradient(120deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.night {
+  background: linear-gradient(120deg, #0c2461 0%, #1e3799 100%);
+  color: white;
+}
+
+.snowy {
+  background: linear-gradient(120deg, #e6e9f0 0%, #eef1f5 100%);
+}
+
+.weather-icon {
+  transition: all 0.5s ease;
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+}
+
+.weather-icon:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.forecast-day {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.forecast-day:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.loading {
+  display: inline-block;
+  width: 80px;
+  height: 80px;
+}
+
+.loading:after {
+  content: " ";
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 8px;
+  border-radius: 50%;
+  border: 6px solid #fff;
+  border-color: #fff transparent #fff transparent;
+  animation: loading 1.2s linear infinite;
+}
+
+@keyframes loading {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.search-bar:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+.temp-display {
+  font-size: 4rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.toggle-unit {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.toggle-unit:hover {
+  transform: scale(1.1);
+}
+
+.chart-container {
+  height: 200px;
+  transition: all 0.5s ease;
+}
+
+/* Loading component specific styles */
+.loading-icon {
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+}
+
+.loading-icon.sun {
+  color: #FFD700;
+  animation-delay: 0s;
+}
+
+.loading-icon.cloud {
+  color: #FFFFFF;
+  animation-delay: 0.5s;
+}
+
+.loading-icon.rain {
+  color: #1E90FF;
+  animation-delay: 1s;
+}
+
+.loading-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  margin: 0 4px;
+  animation: bounce 1.5s infinite ease-in-out;
+}
+
+.loading-dot:nth-child(1) {
+  background-color: #4285F4;
+  animation-delay: 0s;
+}
+
+.loading-dot:nth-child(2) {
+  background-color: #EA4335;
+  animation-delay: 0.2s;
+}
+
+.loading-dot:nth-child(3) {
+  background-color: #FBBC05;
+  animation-delay: 0.4s;
+}
+
+.loading-dot:nth-child(4) {
+  background-color: #34A853;
+  animation-delay: 0.6s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.progress-bar {
+  height: 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  position: absolute;
+  height: 100%;
+  width: 50%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #4285F4, #34A853);
+  animation: loading-bar 2s infinite ease-in-out;
+}
+
+@keyframes loading-bar {
+  0% {
+    left: -50%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.location-pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+/* Additional responsive styles */
+@media (max-width: 640px) {
+  .forecast-day {
+    min-width: 120px !important;
+  }
+  
+  .temp-display {
+    font-size: 3rem;
+  }
+  
+  .weather-card {
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+  }
+}
+
+/* Horizontal scrolling for small screens */
+.overflow-x-auto {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.overflow-x-auto::-webkit-scrollbar {
+  height: 6px;
+}
+
+.overflow-x-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.overflow-x-auto::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
